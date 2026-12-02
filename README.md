@@ -1,66 +1,23 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistema IoT de Control y Monitoreo de Alarmas (Jmagil)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Ecosistema tecnológico desarrollado en equipo para la gestión remota y monitoreo en tiempo real de sistemas de seguridad por zonas. El proyecto integra un backend y portal web en Laravel, comunicación mediante protocolo MQTT y HTTP, y firmware embebido en microcontroladores ESP32 con sensores de movimiento PIR.
 
-## About Laravel
+## Arquitectura del sistema
+* **Backend y Portal Web (Laravel):** API REST (`/api/apiRegistros`) y plataforma administrativa encargada de la autenticación de usuarios, control de estado de las alarmas y almacenamiento de registros históricos con fecha y hora.
+* **Firmware Embebido (ESP32):** Código en C++ encargado de la lectura de sensores PIR independientes por zona (entrada, pasillo derecho y pasillo izquierdo), activación de alarmas sonoras (buzzers), sincronización horaria mediante NTP, suscripción a tópicos MQTT para control remoto y envío de alertas en formato JSON hacia la API.
+* **Aplicación Móvil (Ecosistema completo):** Cliente móvil conectado al sistema para el encendido, apagado y bloqueo remoto de zonas, así como la consulta de bitácoras de movimiento (este repositorio contiene el código fuente del backend web y del firmware del microcontrolador).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Funcionalidades principales
+* **Detección de movimiento por zonas:** Monitoreo independiente de tres áreas físicas mediante sensores PIR conectados al ESP32.
+* **Control y bloqueo remoto:** Activación, desactivación y bloqueo manual de alertas sonoras por zona mediante comandos MQTT y peticiones HTTP.
+* **Registro de eventos en tiempo real:** Envío automático de alertas con marca de tiempo sincronizada vía NTP hacia la base de datos en MySQL.
+* **Portal de gestión:** Interfaz web con control de acceso para consultar el historial de eventos y administrar el estado del sistema.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Stack Tecnológico
+* **Backend:** PHP, Laravel (Arquitectura MVC), API REST
+* **Base de datos:** MySQL
+* **IoT y Hardware:** C++ (Arduino), ESP32, Protocolo MQTT, HTTPClient, NTPClient, ArduinoJson
+* **Frontend Web:** HTML5, CSS3, JavaScript, Blade
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
-
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-## Laravel Sponsors
-
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
-
-### Premium Partners
-
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Autor
+* **Joshua Durán Ruiz** – [@J0sbec](https://github.com/J0sbec)
