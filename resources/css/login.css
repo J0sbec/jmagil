@@ -1,0 +1,27 @@
+body {
+    background: lightgray;
+}
+
+.formulario-login, .formulario-registro {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s, max-height 0.5s;
+}
+
+.formulario-login.active, .formulario-registro.active {
+    opacity: 1;
+    max-height: 500px;
+}
+
+.boton {
+    display: inline-block;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.boton:hover {
+    color: #0056b3;
+}
